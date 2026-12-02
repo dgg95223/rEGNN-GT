@@ -1,0 +1,67 @@
+out_dir: DimeNetPP/
+metric_best: mae
+metric_agg: argmin
+wandb:
+  use: True
+  project: Chromophore
+dataset:
+  format: PyG-Chromophore
+  dir: /home/jingheng/projects/gps_test/datasets/
+  name: Chromophore
+  task: graph
+  split_mode: random
+  task_type: regression
+  graph_type: radius
+  radius: 4
+  transductive: False
+  node_encoder: True
+  node_encoder_name: TypeDictNode+RWSE
+  node_encoder_num_types: 5
+  node_encoder_bn: False
+  edge_encoder: True
+  edge_encoder_name: TypeDictEdge
+  edge_encoder_num_types: 5
+  edge_encoder_bn: False
+  target: [0,1,2,3,4,5,6]
+posenc_MDSSE:
+  enable: False
+posenc_RWSE:
+  enable: False
+  kernel:
+    times_func: range(1,21)
+  model: mlp
+  dim_pe: 64
+  layers: 2
+  raw_norm_type: BatchNorm
+posenc_MDSPE:
+  enable: False
+train:
+  mode: qm9-inference
+  batch_size: 64
+  eval_period: 1
+  ckpt_best: True
+  dump_file: True
+model:
+  type: DimeNetPP
+  loss_fun: smoothl1 # l1_qm9 metric only support training (E_HOMO, E_LUMO, E_L-H)
+  edge_decoding: dot
+  graph_pooling: add
+gnn:
+  head: san_graph
+  layers_pre_mp: 0
+  layers_mp: 7
+  layers_post_mp: 3  # Not used when `gnn.head: san_graph`
+  dim_inner: 128  # `gt.dim_hidden` must match `gnn.dim_inner`
+  batchnorm: True
+  act: relu
+  dropout: 0.0
+  residual: True
+  agg: sum
+  normalize_adj: False
+pretrained:
+  dir: /home/jingheng/projects/gps_test/run_work/
+  reset_prediction_head: False
+seed: 0
+accelerator: cuda:0
+num_workers: 4
+ 
