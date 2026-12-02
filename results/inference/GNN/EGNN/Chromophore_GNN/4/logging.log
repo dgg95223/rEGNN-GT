@@ -1,0 +1,406 @@
+[*] Updating cfg from pretrained model: /home/jingheng/projects/gps_test/run_work/GNN/EGNN/Chromophore_GNN/config.yaml
+[*] Run ID 4: seed=4, split_index=0
+    Starting now: 2026-10-13 17:18:31.903684
+ Filtered num classes: 7
+ If aromatic: True
+[*] Loaded dataset 'Chromophore' from 'PyG-Chromophore':
+  Data(x=[589759, 1], edge_index=[2, 7307422], edge_attr=[7307422], y=[16367, 7], pos=[589759, 3], z=[589759], smiles=[16367], name=[16367], idx=[16367])
+  undirected: True
+  num graphs: 16367
+  avg num_nodes/graph: 36
+  num node features: 1
+  num edge features: 1
+  num classes: 7
+[*] Split file 'train_indices.txt' already exists and matches. Skipping save.
+[*] Split file 'val_indices.txt' already exists and matches. Skipping save.
+[*] Split file 'test_indices.txt' already exists and matches. Skipping save.
+Processed split indices check/save in: /home/jingheng/projects/gps_test/datasets/Chromophore/splits/seed_4
+Target normalization is enabled.
+Random split mode detected. Using seed-specific stats file: target_stats_seed_4_targets_0_1_2_3_4_5_6.pt
+Loaded TargetNormalizer stats from /home/jingheng/projects/gps_test/datasets/Chromophore/target_stats_seed_4_targets_0_1_2_3_4_5_6.pt
+Applied target normalization to the entire dataset.
+[*] Loading from pretrained model: /home/jingheng/projects/gps_test/run_work/GNN/EGNN/Chromophore_GNN/4/ckpt/269.ckpt
+GraphGymModule(
+  (model): CustomGNN(
+    (encoder): FeatureEncoder(
+      (node_encoder): TypeDictNodeEncoder(
+        (encoder): Embedding(5, 128)
+      )
+      (edge_encoder): TypeDictEdgeEncoder(
+        (encoder): Embedding(5, 128)
+      )
+    )
+    (gnn_layers): Sequential(
+      (0): EGNNConvLayer()
+      (1): EGNNConvLayer()
+      (2): EGNNConvLayer()
+      (3): EGNNConvLayer()
+      (4): EGNNConvLayer()
+      (5): EGNNConvLayer()
+      (6): EGNNConvLayer()
+    )
+    (post_mp): SANGraphHead(
+      (FC_layers): ModuleList(
+        (0): Linear(in_features=128, out_features=64, bias=True)
+        (1): Linear(in_features=64, out_features=32, bias=True)
+        (2): Linear(in_features=32, out_features=7, bias=True)
+      )
+      (activation): ReLU()
+    )
+  )
+)
+accelerator: cuda:0
+benchmark: False
+bn:
+  eps: 1e-05
+  mom: 0.1
+cfg_dest: config.yaml
+custom_metrics: []
+dataset:
+  cache_load: False
+  cache_save: False
+  dir: /home/jingheng/projects/gps_test/datasets/
+  edge_dim: 128
+  edge_encoder: True
+  edge_encoder_bn: False
+  edge_encoder_name: TypeDictEdge
+  edge_encoder_num_types: 5
+  edge_message_ratio: 0.8
+  edge_negative_sampling_ratio: 1.0
+  edge_train_mode: all
+  encoder: True
+  encoder_bn: True
+  encoder_dim: 128
+  encoder_name: db
+  format: PyG-Chromophore
+  graph_type: radius
+  infer_link_label: None
+  label_column: none
+  label_table: none
+  location: local
+  name: Chromophore
+  node_encoder: True
+  node_encoder_bn: False
+  node_encoder_name: TypeDictNode
+  node_encoder_num_types: 5
+  pretrained_dir: None
+  radius: 4
+  remove_feature: False
+  resample_disjoint: False
+  resample_negative: False
+  shuffle_split: True
+  slic_compactness: 10
+  split: [0.8, 0.1, 0.1]
+  split_dir: ./splits
+  split_index: 0
+  split_mode: random
+  subset: None
+  target: [0, 1, 2, 3, 4, 5, 6]
+  target_normalization: True
+  task: graph
+  task_type: regression
+  to_undirected: False
+  transductive: False
+  transform: none
+  tu_simple: True
+devices: 1
+example_arg: example
+example_group:
+  example_arg: example
+generate:
+  atom_types: ['H', 'C', 'N', 'O', 'F']
+  max_attemps_factor: 10
+  max_iter: 500
+  max_size: 20
+  min_bond_length: 0.97
+  min_size: 5
+  n_molecules: 5
+  stop_thresh: 0.01
+  target_indices: [0, 1]
+  target_values: [-5, 1]
+  w_entropy: 0.01
+  w_property: 1.0
+  w_repulsion: 0.5
+gnn:
+  act: relu
+  agg: sum
+  att_final_linear: False
+  att_final_linear_bn: False
+  att_heads: 1
+  batchnorm: True
+  clear_feature: True
+  dim_inner: 128
+  disgnn:
+    act: silu
+    n_rbf: 128
+    r_cuf: 4.0
+    update_tuple: True
+  dropout: 0.0
+  egnn:
+    act: silu
+    attention: True
+    coords_aggr: sum
+    coords_update: True
+    dim_se: 32
+    edge_attr_dim: 128
+    edge_update: True
+    n_rbf: 128
+    normalize: False
+    r_cut: 4.0
+    scegnn_engine: rEGNN
+    se_type: raw
+    tanh: True
+  head: san_graph
+  keep_edge: 0.5
+  l2norm: True
+  layer_type: EGNN
+  layers_mp: 7
+  layers_post_mp: 3
+  layers_pre_mp: 0
+  msg_direction: single
+  normalize_adj: False
+  residual: True
+  self_msg: concat
+  skip_every: 1
+  stage_type: stack
+gpu_mem: False
+graphormer:
+  attention_dropout: 0.0
+  dropout: 0.0
+  embed_dim: 80
+  input_dropout: 0.0
+  mlp_dropout: 0.0
+  num_heads: 4
+  num_layers: 6
+  use_graph_token: True
+gt:
+  attn_dropout: 0.3
+  batch_norm: True
+  bigbird:
+    add_cross_attention: False
+    attention_type: block_sparse
+    block_size: 3
+    chunk_size_feed_forward: 0
+    hidden_act: relu
+    is_decoder: False
+    layer_norm_eps: 1e-06
+    max_position_embeddings: 128
+    num_random_blocks: 3
+    use_bias: False
+  dim_hidden: 64
+  dropout: 0.1
+  full_graph: True
+  gamma: 1e-05
+  layer_norm: False
+  layer_type: EGNN
+  layers: 3
+  n_heads: 8
+  pna_degrees: []
+  residual: True
+mem:
+  inplace: False
+metric_agg: argmin
+metric_best: mae
+model:
+  edge_decoding: dot
+  graph_pooling: add
+  loss_fun: smoothl1
+  match_upper: True
+  size_average: mean
+  thresh: 0.5
+  type: custom_gnn
+name_tag: 
+num_threads: 6
+num_workers: 4
+optim:
+  base_lr: 0.01
+  batch_accumulation: 1
+  clip_grad_norm: False
+  clip_grad_norm_value: 1.0
+  lr_decay: 0.1
+  max_epoch: 200
+  min_lr: 0.0
+  momentum: 0.9
+  num_warmup_epochs: 50
+  optimizer: adam
+  reduce_factor: 0.1
+  schedule_patience: 10
+  scheduler: cos
+  steps: [30, 60, 90]
+  weight_decay: 0.0005
+out_dir: GNN/EGNN/Chromophore_GNN
+posenc_ElstaticSE:
+  concat: True
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: range(10)
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_EquivStableLapPE:
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  raw_norm_type: none
+posenc_GraphormerBias:
+  dim_pe: 0
+  enable: False
+  node_degrees_only: False
+  num_in_degrees: None
+  num_out_degrees: None
+  num_spatial_types: None
+posenc_HKdiagSE:
+  concat: True
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: 
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_LapPE:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_MDSPE:
+  concat: False
+  dim_pe: 16
+  eigen:
+    max_freqs: 3
+    norm: raw
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  phi_hidden_dim: 64
+  phi_out_dim: 8
+  post_layers: 0
+  raw_norm_type: none
+posenc_MDSSE:
+  concat: False
+  dim_pe: 16
+  eigen:
+    max_freqs: 3
+    norm: raw
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_RWSE:
+  concat: True
+  dim_pe: 64
+  enable: False
+  kernel:
+    times: []
+    times_func: range(1,21)
+  layers: 2
+  model: mlp
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: BatchNorm
+posenc_SignNet:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  phi_hidden_dim: 64
+  phi_out_dim: 4
+  post_layers: 0
+  raw_norm_type: none
+pretrained:
+  dir: /home/jingheng/projects/gps_test/run_work/GNN/EGNN/Chromophore_GNN/
+  freeze_main: False
+  reset_prediction_head: False
+print: both
+round: 5
+run_dir: GNN/EGNN/Chromophore_GNN/4
+run_id: 4
+run_multiple_splits: []
+seed: 4
+share:
+  dim_in: 1
+  dim_out: 7
+  num_splits: 3
+tensorboard_agg: True
+tensorboard_each_run: False
+train:
+  auto_resume: False
+  batch_size: 64
+  ckpt_best: True
+  ckpt_clean: True
+  ckpt_period: 100
+  dump_file: True
+  enable_ckpt: True
+  epoch_resume: -1
+  eval_period: 1
+  iter_per_epoch: 32
+  mode: qm9-inference
+  neighbor_sizes: [20, 15, 10, 5]
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+  skip_train_eval: False
+  walk_length: 4
+val:
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+view_emb: False
+wandb:
+  entity: gtransformers
+  name: 
+  project: Chromophore
+  use: False
+Num parameters: 936526
+> Dumping the results of train to GNN/EGNN/Chromophore_GNN/4/train/results.csv
+train: {'epoch': 0, 'time_epoch': 9.95922, 'eta': 1981.88477, 'eta_hours': 0.55052, 'loss': 1.495e-05, 'lr': 0, 'params': 936526, 'time_iter': 0.04858, 'mae': 0.00369, 'r2': 0.99987, 'spearmanr': 0.99994, 'mse': 3e-05, 'rmse': 0.0048, 'mae_E_HOMO': 0.0051, 'mae_E_LUMO': 0.00586, 'mae_E_GS_tot': 0.00143, 'mae_E_S1_tot': 0.00148, 'mae_E_T1_tot': 0.00128, 'mae_E_S1': 0.00594, 'mae_E_T1': 0.00474}
+...computing epoch stats took: 0.05s
+> Dumping the results of val to GNN/EGNN/Chromophore_GNN/4/val/results.csv
+val: {'epoch': 0, 'time_epoch': 1.3934, 'loss': 0.00564167, 'lr': 0, 'params': 936526, 'time_iter': 0.05359, 'mae': 0.05552, 'r2': 0.9643, 'spearmanr': 0.98365, 'mse': 0.01135, 'rmse': 0.08508, 'mae_E_HOMO': 0.07985, 'mae_E_LUMO': 0.08137, 'mae_E_GS_tot': 0.00681, 'mae_E_S1_tot': 0.00821, 'mae_E_T1_tot': 0.00768, 'mae_E_S1': 0.11357, 'mae_E_T1': 0.09115}
+...computing epoch stats took: 0.01s
+> Dumping the results of test to GNN/EGNN/Chromophore_GNN/4/test/results.csv
+test: {'epoch': 0, 'time_epoch': 1.32634, 'loss': 0.0056322, 'lr': 0, 'params': 936526, 'time_iter': 0.05101, 'mae': 0.05503, 'r2': 0.96529, 'spearmanr': 0.98357, 'mse': 0.01127, 'rmse': 0.08396, 'mae_E_HOMO': 0.08006, 'mae_E_LUMO': 0.082, 'mae_E_GS_tot': 0.00635, 'mae_E_S1_tot': 0.00756, 'mae_E_T1_tot': 0.00709, 'mae_E_S1': 0.11366, 'mae_E_T1': 0.08851}
+...computing epoch stats took: 0.01s
+> Inference E_HOMO | train_MAE: 0.0051 	val_MAE: 0.0799 	test_MAE: 0.0801 
+> Inference E_LUMO | train_MAE: 0.0059 	val_MAE: 0.0814 	test_MAE: 0.0820 
+> Inference E_GS_tot | train_MAE: 0.0014 	val_MAE: 0.0068 	test_MAE: 0.0063 
+> Inference E_S1_tot | train_MAE: 0.0015 	val_MAE: 0.0082 	test_MAE: 0.0076 
+> Inference E_T1_tot | train_MAE: 0.0013 	val_MAE: 0.0077 	test_MAE: 0.0071 
+> Inference E_S1   | train_MAE: 0.0059 	val_MAE: 0.1136 	test_MAE: 0.1137 
+> Inference E_T1   | train_MAE: 0.0047 	val_MAE: 0.0911 	test_MAE: 0.0885 
+> Inference Total  | train_MAE: 0.0037 	val_MAE: 0.0555 	test_MAE: 0.0550
+Done! took: 12.77s
+[*] All done: 2026-10-13 17:18:56.438008
