@@ -1,0 +1,2 @@
+The processed data is compressed to `processed.zip`, unzip it before training.
+The raw data `gdb9.sdf` by the PyG team is compressed to `gdb9.sdf.zip`.
