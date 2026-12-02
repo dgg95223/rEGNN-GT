@@ -1,0 +1,431 @@
+[*] Updating cfg from pretrained model: ../GNN/DimeNetPP/Chromophore_DimeNetPP/config.yaml
+[*] Run ID 3: seed=3, split_index=0
+    Starting now: 2026-10-13 17:27:23.232583
+ Filtered num classes: 7
+ If aromatic: True
+[*] Loaded dataset 'Chromophore' from 'PyG-Chromophore':
+  Data(x=[589759, 1], edge_index=[2, 7307422], edge_attr=[7307422], y=[16367, 7], pos=[589759, 3], z=[589759], smiles=[16367], name=[16367], idx=[16367])
+  undirected: True
+  num graphs: 16367
+  avg num_nodes/graph: 36
+  num node features: 1
+  num edge features: 1
+  num classes: 7
+[*] Split file 'train_indices.txt' already exists and matches. Skipping save.
+[*] Split file 'val_indices.txt' already exists and matches. Skipping save.
+[*] Split file 'test_indices.txt' already exists and matches. Skipping save.
+Processed split indices check/save in: /home/jingheng/projects/gps_test/datasets/Chromophore/splits/seed_3
+Target normalization is enabled.
+Random split mode detected. Using seed-specific stats file: target_stats_seed_3_targets_0_1_2_3_4_5_6.pt
+Loaded TargetNormalizer stats from /home/jingheng/projects/gps_test/datasets/Chromophore/target_stats_seed_3_targets_0_1_2_3_4_5_6.pt
+Applied target normalization to the entire dataset.
+[*] Loading from pretrained model: ../GNN/DimeNetPP/Chromophore_DimeNetPP/3/ckpt/288.ckpt
+GraphGymModule(
+  (model): DimeNetPlusPlusWrapper(
+    (core): DimeNetPlusPlusCore(
+      (model): DimeNetPlusPlus(
+        (rbf): BesselBasisLayer(
+          (envelope): Envelope()
+        )
+        (sbf): SphericalBasisLayer(
+          (envelope): Envelope()
+        )
+        (emb): EmbeddingBlock(
+          (emb): Embedding(95, 128)
+          (lin_rbf): Linear(in_features=6, out_features=128, bias=True)
+          (lin): Linear(in_features=384, out_features=128, bias=True)
+        )
+        (output_blocks): ModuleList(
+          (0-7): 8 x OutputPPBlock(
+            (lin_rbf): Linear(in_features=6, out_features=128, bias=False)
+            (lin_up): Linear(in_features=128, out_features=256, bias=False)
+            (lins): ModuleList(
+              (0-2): 3 x Linear(in_features=256, out_features=256, bias=True)
+            )
+            (lin): Linear(in_features=256, out_features=7, bias=False)
+          )
+        )
+        (interaction_blocks): ModuleList(
+          (0-6): 7 x InteractionPPBlock(
+            (lin_rbf1): Linear(in_features=6, out_features=8, bias=False)
+            (lin_rbf2): Linear(in_features=8, out_features=128, bias=False)
+            (lin_sbf1): Linear(in_features=42, out_features=8, bias=False)
+            (lin_sbf2): Linear(in_features=8, out_features=64, bias=False)
+            (lin_kj): Linear(in_features=128, out_features=128, bias=True)
+            (lin_ji): Linear(in_features=128, out_features=128, bias=True)
+            (lin_down): Linear(in_features=128, out_features=64, bias=False)
+            (lin_up): Linear(in_features=64, out_features=128, bias=False)
+            (layers_before_skip): ModuleList(
+              (0): ResidualLayer(
+                (lin1): Linear(in_features=128, out_features=128, bias=True)
+                (lin2): Linear(in_features=128, out_features=128, bias=True)
+              )
+            )
+            (lin): Linear(in_features=128, out_features=128, bias=True)
+            (layers_after_skip): ModuleList(
+              (0-1): 2 x ResidualLayer(
+                (lin1): Linear(in_features=128, out_features=128, bias=True)
+                (lin2): Linear(in_features=128, out_features=128, bias=True)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+)
+accelerator: cuda:0
+benchmark: False
+bn:
+  eps: 1e-05
+  mom: 0.1
+cfg_dest: config.yaml
+custom_metrics: []
+dataset:
+  cache_load: False
+  cache_save: False
+  dir: /home/jingheng/projects/gps_test/datasets/
+  edge_dim: 128
+  edge_encoder: True
+  edge_encoder_bn: False
+  edge_encoder_name: TypeDictEdge
+  edge_encoder_num_types: 5
+  edge_message_ratio: 0.8
+  edge_negative_sampling_ratio: 1.0
+  edge_train_mode: all
+  encoder: True
+  encoder_bn: True
+  encoder_dim: 128
+  encoder_name: db
+  format: PyG-Chromophore
+  graph_type: radius
+  infer_link_label: None
+  label_column: none
+  label_table: none
+  location: local
+  name: Chromophore
+  node_encoder: True
+  node_encoder_bn: False
+  node_encoder_name: TypeDictNode
+  node_encoder_num_types: 5
+  pretrained_dir: None
+  radius: 4
+  remove_feature: False
+  resample_disjoint: False
+  resample_negative: False
+  shuffle_split: True
+  slic_compactness: 10
+  split: [0.8, 0.1, 0.1]
+  split_dir: ./splits
+  split_index: 0
+  split_mode: random
+  subset: None
+  target: [0, 1, 2, 3, 4, 5, 6]
+  target_normalization: True
+  task: graph
+  task_type: regression
+  to_undirected: False
+  transductive: False
+  transform: none
+  tu_simple: True
+devices: 1
+example_arg: example
+example_group:
+  example_arg: example
+generate:
+  atom_types: ['H', 'C', 'N', 'O', 'F']
+  max_attemps_factor: 10
+  max_iter: 500
+  max_size: 20
+  min_bond_length: 0.97
+  min_size: 5
+  n_molecules: 5
+  stop_thresh: 0.01
+  target_indices: [0, 1]
+  target_values: [-5, 1]
+  w_entropy: 0.01
+  w_property: 1.0
+  w_repulsion: 0.5
+gnn:
+  act: relu
+  agg: sum
+  att_final_linear: False
+  att_final_linear_bn: False
+  att_heads: 1
+  batchnorm: True
+  clear_feature: True
+  dim_inner: 128
+  disgnn:
+    act: silu
+    n_rbf: 128
+    r_cuf: 4.0
+    update_tuple: True
+  dropout: 0.0
+  egnn:
+    act: silu
+    attention: False
+    coords_aggr: sum
+    coords_update: False
+    dim_se: 16
+    edge_attr_dim: 0
+    edge_update: False
+    n_rbf: 128
+    normalize: False
+    r_cut: 4.5
+    scegnn_engine: rEGNN
+    se_type: raw
+    tanh: False
+  head: san_graph
+  keep_edge: 0.5
+  l2norm: True
+  layer_type: generalconv
+  layers_mp: 7
+  layers_post_mp: 3
+  layers_pre_mp: 0
+  msg_direction: single
+  normalize_adj: False
+  residual: True
+  self_msg: concat
+  skip_every: 1
+  stage_type: stack
+gpu_mem: False
+graphormer:
+  attention_dropout: 0.0
+  dropout: 0.0
+  embed_dim: 80
+  input_dropout: 0.0
+  mlp_dropout: 0.0
+  num_heads: 4
+  num_layers: 6
+  use_graph_token: True
+gt:
+  attn_dropout: 0.0
+  batch_norm: True
+  bigbird:
+    add_cross_attention: False
+    attention_type: block_sparse
+    block_size: 3
+    chunk_size_feed_forward: 0
+    hidden_act: relu
+    is_decoder: False
+    layer_norm_eps: 1e-06
+    max_position_embeddings: 128
+    num_random_blocks: 3
+    use_bias: False
+  dim_hidden: 64
+  dropout: 0.0
+  full_graph: True
+  gamma: 1e-05
+  layer_norm: False
+  layer_type: SANLayer
+  layers: 3
+  n_heads: 8
+  pna_degrees: []
+  residual: True
+mem:
+  inplace: False
+metric_agg: argmin
+metric_best: mae
+model:
+  edge_decoding: dot
+  graph_pooling: add
+  loss_fun: smoothl1
+  match_upper: True
+  size_average: mean
+  thresh: 0.5
+  type: DimeNetPP
+name_tag: 
+num_threads: 6
+num_workers: 4
+optim:
+  base_lr: 0.01
+  batch_accumulation: 1
+  clip_grad_norm: False
+  clip_grad_norm_value: 1.0
+  lr_decay: 0.1
+  max_epoch: 200
+  min_lr: 0.0
+  momentum: 0.9
+  num_warmup_epochs: 50
+  optimizer: adam
+  reduce_factor: 0.1
+  schedule_patience: 10
+  scheduler: cos
+  steps: [30, 60, 90]
+  weight_decay: 0.0005
+out_dir: DimeNetPP/Chromophore_DimeNetPP
+posenc_ElstaticSE:
+  concat: True
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: range(10)
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_EquivStableLapPE:
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  raw_norm_type: none
+posenc_GraphormerBias:
+  dim_pe: 0
+  enable: False
+  node_degrees_only: False
+  num_in_degrees: None
+  num_out_degrees: None
+  num_spatial_types: None
+posenc_HKdiagSE:
+  concat: True
+  dim_pe: 16
+  enable: False
+  kernel:
+    times: []
+    times_func: 
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_LapPE:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_MDSPE:
+  concat: False
+  dim_pe: 16
+  eigen:
+    max_freqs: 3
+    norm: raw
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  phi_hidden_dim: 64
+  phi_out_dim: 8
+  post_layers: 0
+  raw_norm_type: none
+posenc_MDSSE:
+  concat: False
+  dim_pe: 16
+  eigen:
+    max_freqs: 3
+    norm: raw
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: none
+posenc_RWSE:
+  concat: True
+  dim_pe: 64
+  enable: False
+  kernel:
+    times: []
+    times_func: range(1,21)
+  layers: 2
+  model: mlp
+  n_heads: 4
+  pass_as_var: False
+  post_layers: 0
+  raw_norm_type: BatchNorm
+posenc_SignNet:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: sym
+    max_freqs: 10
+  enable: False
+  layers: 3
+  model: none
+  n_heads: 4
+  pass_as_var: False
+  phi_hidden_dim: 64
+  phi_out_dim: 4
+  post_layers: 0
+  raw_norm_type: none
+pretrained:
+  dir: ../GNN/DimeNetPP/Chromophore_DimeNetPP/
+  freeze_main: False
+  reset_prediction_head: False
+print: both
+round: 5
+run_dir: DimeNetPP/Chromophore_DimeNetPP/3
+run_id: 3
+run_multiple_splits: []
+seed: 3
+share:
+  dim_in: 1
+  dim_out: 7
+  num_splits: 3
+tensorboard_agg: True
+tensorboard_each_run: False
+train:
+  auto_resume: False
+  batch_size: 64
+  ckpt_best: True
+  ckpt_clean: True
+  ckpt_period: 100
+  dump_file: True
+  enable_ckpt: True
+  epoch_resume: -1
+  eval_period: 1
+  iter_per_epoch: 32
+  mode: qm9-inference
+  neighbor_sizes: [20, 15, 10, 5]
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+  skip_train_eval: False
+  walk_length: 4
+val:
+  node_per_graph: 32
+  radius: extend
+  sample_node: False
+  sampler: full_batch
+view_emb: False
+wandb:
+  entity: gtransformers
+  name: 
+  project: Chromophore
+  use: False
+Num parameters: 3092358
+> Dumping the results of train to DimeNetPP/Chromophore_DimeNetPP/3/train/results.csv
+train: {'epoch': 0, 'time_epoch': 13.49605, 'eta': 2685.71336, 'eta_hours': 0.74603, 'loss': 2.18e-06, 'lr': 0, 'params': 3092358, 'time_iter': 0.06583, 'mae': 0.00139, 'r2': 0.99998, 'spearmanr': 0.99999, 'mse': 0.0, 'rmse': 0.00184, 'mae_E_HOMO': 0.00168, 'mae_E_LUMO': 0.00238, 'mae_E_GS_tot': 0.00058, 'mae_E_S1_tot': 0.00064, 'mae_E_T1_tot': 0.00054, 'mae_E_S1': 0.00215, 'mae_E_T1': 0.00179}
+...computing epoch stats took: 0.04s
+> Dumping the results of val to DimeNetPP/Chromophore_DimeNetPP/3/val/results.csv
+val: {'epoch': 0, 'time_epoch': 1.70127, 'loss': 0.00304455, 'lr': 0, 'params': 3092358, 'time_iter': 0.06543, 'mae': 0.04212, 'r2': 0.97813, 'spearmanr': 0.99045, 'mse': 0.0061, 'rmse': 0.06437, 'mae_E_HOMO': 0.06016, 'mae_E_LUMO': 0.06063, 'mae_E_GS_tot': 0.00789, 'mae_E_S1_tot': 0.00908, 'mae_E_T1_tot': 0.00848, 'mae_E_S1': 0.08819, 'mae_E_T1': 0.06038}
+...computing epoch stats took: 0.01s
+> Dumping the results of test to DimeNetPP/Chromophore_DimeNetPP/3/test/results.csv
+test: {'epoch': 0, 'time_epoch': 1.70681, 'loss': 0.00355981, 'lr': 0, 'params': 3092358, 'time_iter': 0.06565, 'mae': 0.04426, 'r2': 0.97629, 'spearmanr': 0.98919, 'mse': 0.00712, 'rmse': 0.06863, 'mae_E_HOMO': 0.06496, 'mae_E_LUMO': 0.06326, 'mae_E_GS_tot': 0.00762, 'mae_E_S1_tot': 0.00855, 'mae_E_T1_tot': 0.00816, 'mae_E_S1': 0.09217, 'mae_E_T1': 0.06511}
+...computing epoch stats took: 0.01s
+> Inference E_HOMO | train_MAE: 0.0017 	val_MAE: 0.0602 	test_MAE: 0.0650 
+> Inference E_LUMO | train_MAE: 0.0024 	val_MAE: 0.0606 	test_MAE: 0.0633 
+> Inference E_GS_tot | train_MAE: 0.0006 	val_MAE: 0.0079 	test_MAE: 0.0076 
+> Inference E_S1_tot | train_MAE: 0.0006 	val_MAE: 0.0091 	test_MAE: 0.0086 
+> Inference E_T1_tot | train_MAE: 0.0005 	val_MAE: 0.0085 	test_MAE: 0.0082 
+> Inference E_S1   | train_MAE: 0.0022 	val_MAE: 0.0882 	test_MAE: 0.0922 
+> Inference E_T1   | train_MAE: 0.0018 	val_MAE: 0.0604 	test_MAE: 0.0651 
+> Inference Total  | train_MAE: 0.0014 	val_MAE: 0.0421 	test_MAE: 0.0443
+Done! took: 16.99s
+[*] All done: 2026-10-13 17:28:04.280202

@@ -1,0 +1,1 @@
+{"epoch": 0, "time_epoch": 2.85893, "loss": 0.00873288, "lr": 0, "params": 3092358, "time_iter": 0.07147, "mae": 0.06646, "r2": 0.94128, "spearmanr": 0.97464, "mse": 0.01828, "rmse": 0.11383, "mae_E_HOMO": 0.11218, "mae_E_LUMO": 0.09626, "mae_E_GS_tot": 0.01547, "mae_E_S1_tot": 0.01585, "mae_E_T1_tot": 0.01582, "mae_E_S1": 0.10783, "mae_E_T1": 0.10184}
